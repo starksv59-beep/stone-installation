@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow" data-publish>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Савченко Камень · монтаж изделий из натурального камня</title>
 <meta name="description" content="Монтаж изделий из натурального камня по всей России: столешницы, подоконники, лестницы, ванные, полы, фасады, входные группы, перила. Ориентир цены по фото, точная смета после замера, после подписания договора смета не меняется.">
@@ -141,7 +142,8 @@
   /* ---- два направления: интерьер и улица, услуги строками ------------------ */
   .dirs__head { max-width: 46rem; margin-bottom: var(--v-8); }
   .dirs__head .v-body { color: var(--v-ink-soft); margin-top: var(--v-4); }
-  .dirs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--v-6) var(--v-9); align-items: start; }
+  .dirs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--v-6) var(--v-8); align-items: start; }
+  @media (max-width: 1000px) and (min-width: 761px) { .dirs { grid-template-columns: 1fr 1fr; } }
   .dirs > * { min-width: 0; }
   .dir--out { margin-top: var(--v-10, 8rem); }
   .dir figure { position: relative; border-radius: var(--v-radius); overflow: hidden; aspect-ratio: 4 / 5; box-shadow: var(--v-e2), var(--v-edge); margin-bottom: var(--v-6); }
@@ -379,16 +381,17 @@
         <div class="hero__note" data-v-cue="0 0.8 0" data-v-rise="0" data-hero-cue>
           <div><span class="v-label">Интерьер</span><p>Столешницы, подоконники, лестницы, мойки, ванные, полы и стены</p></div>
           <div><span class="v-label">Улица</span><p>Фасады, входные группы, перила и балясины</p></div>
+          <div><span class="v-label">Участок</span><p>Брусчатка, крупноформатные плиты, лафы, печи и фонтаны</p></div>
         </div>
       </div>
     </section>
 
     <!-- 2 · ВЫБОР: два направления, услуги строками с ценой -->
-    <section class="v-section" data-v-act="flow" data-v-drift="#15181c" id="uslugi" aria-label="Интерьер и улица">
+    <section class="v-section" data-v-act="flow" data-v-drift="#15181c" id="uslugi" aria-label="Интерьер, улица и участок">
       <div class="v-wrap">
         <div class="dirs__head" data-v-in data-v-stagger="60">
-          <h2 class="v-display v-display--lg">Внутри дома и <em>снаружи</em></h2>
-          <p class="v-body">Два направления, один подрядчик. По фото и размерам назовём ориентир за м², погонный метр или штуку, чтобы вы понимали бюджет ещё до замера.</p>
+          <h2 class="v-display v-display--lg">Внутри дома, снаружи и <em>на участке</em></h2>
+          <p class="v-body">Три направления, один подрядчик. По фото и размерам назовём ориентир за м², погонный метр или штуку, чтобы вы понимали бюджет ещё до замера.</p>
         </div>
         <div class="dirs">
           <div class="dir">
@@ -400,29 +403,63 @@
               <h3>Интерьер</h3>
               <p class="dir__lead">Всё, что трогают руками каждый день: здесь важны точная кромка, ровные стыки и рисунок камня.</p>
               <ul>
-                <li><span>Столешницы</span><em>уточнить</em></li>
-                <li><span>Подоконники</span><em>уточнить</em></li>
-                <li><span>Лестницы</span><em>уточнить</em></li>
+                <li><span>Полы из мрамора</span><em>от 5 500 ₽/м²</em></li>
+                <li><span>Облицовка стен</span><em>от 6 500 ₽/м²</em></li>
+                <li><span>Лестницы</span><em>от 5 500 ₽/п.м</em></li>
+                <li><span>Столешницы</span><em>от 5 000 ₽/п.м</em></li>
+                <li><span>Фартук</span><em>от 4 500 ₽/п.м</em></li>
+                <li><span>Подоконники</span><em>от 4 500 ₽/п.м</em></li>
+                <li><span>Плинтусы</span><em>от 3 000 ₽/п.м</em></li>
+                <li><span>Молдинг</span><em>от 2 800 ₽/п.м</em></li>
+                <li><span>Финишная переполировка камня</span><em>от 5 300 ₽/м²</em></li>
+                <li><span>Антискользящее покрытие</span><em>от 12 300 ₽/п.м</em></li>
+                <li><span>Камины</span><em>индивидуально</em></li>
+                <li><span>Порталы</span><em>индивидуально</em></li>
                 <li><span>Мойки</span><em>уточнить</em></li>
                 <li><span>Ванные комнаты</span><em>уточнить</em></li>
-                <li><span>Полы</span><em>уточнить</em></li>
-                <li><span>Стены</span><em>уточнить</em></li>
               </ul>
             </div>
           </div>
           <div class="dir dir--out">
             <figure data-v-reveal="up" data-v-reveal-at="0.16 0.48">
-              <img src="assets/dir-exterior.webp" alt="Белая каменная балюстрада с балясинами на террасе" width="1100" height="1467" loading="lazy">
+              <img src="assets/work-entrance.webp" alt="Входная группа из серого гранита — ступени с противоскользящей насечкой" width="1100" height="1100" loading="lazy">
               <figcaption>Улица</figcaption>
             </figure>
             <div data-v-in data-v-stagger="60">
               <h3>Улица</h3>
               <p class="dir__lead">Камень, который стоит под снегом и дождём: здесь важны порода, крепёж и водоотвод.</p>
               <ul>
-                <li><span>Фасады</span><em>уточнить</em></li>
+                <li><span>Цоколь из натурального камня</span><em>от 6 110 ₽/м²</em></li>
+                <li><span>Вентилируемый фасад</span><em>от 7 800 ₽/м²</em></li>
+                <li><span>Мокрый фасад</span><em>от 6 500 ₽/м²</em></li>
+                <li><span>Облицовка балконов и террас</span><em>от 5 850 ₽/м²</em></li>
+                <li><span>Ступени (проступь + подступёнок)</span><em>от 7 150 ₽/п.м</em></li>
+                <li><span>Накрывные крышки до 600 мм</span><em>от 5 590 ₽/п.м</em></li>
+                <li><span>Накрывные крышки до 300 мм</span><em>от 4 550 ₽/п.м</em></li>
+                <li><span>Накрывные крышки до 100 мм</span><em>от 3 250 ₽/п.м</em></li>
+                <li><span>Карнизы</span><em>от 3 900 ₽/п.м</em></li>
+                <li><span>Наличники</span><em>от 3 250 ₽/п.м</em></li>
                 <li><span>Входные группы</span><em>уточнить</em></li>
-                <li><span>Перила</span><em>уточнить</em></li>
-                <li><span>Балясины</span><em>уточнить</em></li>
+                <li><span>Перила и балясины</span><em>уточнить</em></li>
+              </ul>
+            </div>
+          </div>
+          <div class="dir dir--land">
+            <figure data-v-reveal="up" data-v-reveal-at="0.24 0.56">
+              <img src="assets/work-balusters.webp" alt="Терраса из крупноформатного гранита с балюстрадой" width="1100" height="1100" loading="lazy">
+              <figcaption>Участок</figcaption>
+            </figure>
+            <div data-v-in data-v-stagger="60">
+              <h3>Благоустройство территории</h3>
+              <p class="dir__lead">Дорожки, площадки и малые формы: камень, по которому ходят босиком и который не проваливается в грязь.</p>
+              <ul>
+                <li><span>Гранитная брусчатка</span><em>от 2 500 ₽/м²</em></li>
+                <li><span>Бетонная брусчатка</span><em>от 1 500 ₽/м²</em></li>
+                <li><span>Крупноформатные плиты</span><em>от 8 000 ₽/м²</em></li>
+                <li><span>Подготовка бетонного основания</span><em>от 3 000 ₽/м²</em></li>
+                <li><span>Лафы</span><em>индивидуально</em></li>
+                <li><span>Облицовка печей и мангалов</span><em>индивидуально</em></li>
+                <li><span>Фонтаны</span><em>индивидуально</em></li>
               </ul>
             </div>
           </div>
