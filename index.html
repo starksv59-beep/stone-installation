@@ -215,18 +215,20 @@
     transition: background-color .18s var(--v-ease-out), color .18s var(--v-ease-out); }
   .filter button.is-on { background: var(--v-accent); color: var(--v-accent-ink); }
   @media (hover: hover) and (pointer: fine) { .filter button:not(.is-on):hover { color: var(--v-ink); } }
-  .works__grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(11rem, 17vw, 15rem); grid-auto-flow: dense; gap: var(--v-4); }
-  .work { position: relative; border-radius: var(--v-radius); overflow: hidden; background: var(--v-surface); box-shadow: var(--v-edge), var(--v-e1); }
-  .work[hidden] { display: none; }
-  .work--wide { grid-column: span 2; }
+  .works-car { overflow: hidden; margin: 0 calc(-1 * var(--v-gutter)); padding: var(--v-2) 0; -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); }
+  .works-car__track { display: flex; gap: var(--v-4); width: max-content; will-change: transform; animation: worksCar 90s linear infinite; }
+  .works-car:hover .works-car__track, .works-car__track.is-paused { animation-play-state: paused; }
+  @keyframes worksCar { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .works-car__track { animation: none; flex-wrap: wrap; width: auto; } }
+  .works-car__hint { margin-top: var(--v-4); font-size: var(--v-t-xs); color: var(--v-ink-soft); opacity: .75; text-align: center; }
+  .work { position: relative; flex: 0 0 auto; width: clamp(15rem, 26vw, 22rem); aspect-ratio: 4 / 3; border-radius: var(--v-radius); overflow: hidden; background: var(--v-surface); box-shadow: var(--v-edge), var(--v-e1); }
   .work figure { position: absolute; inset: 0; }
   .v-page .work__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .work::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(to top, rgb(18 20 23 / .82), transparent); pointer-events: none; }
   .work figcaption { position: absolute; z-index: 2; left: var(--v-4); right: var(--v-4); bottom: var(--v-4); font-size: var(--v-t-xs); letter-spacing: var(--v-track-wide); text-transform: uppercase; color: var(--v-ink-soft); line-height: 1.4; }
   .work figcaption b { color: var(--v-ink); font-weight: 600; }
-  @media (max-width: 1000px) { .works__grid { grid-auto-rows: clamp(12rem, 25vw, 14rem); } }
   @media (max-width: 760px) {
-    .works__grid { grid-template-columns: 1fr 1fr; grid-auto-rows: clamp(10rem, 46vw, 13rem); gap: var(--v-3); }
+    .work { width: clamp(13rem, 68vw, 17rem); }
     .work figcaption { left: var(--v-3); right: var(--v-3); bottom: var(--v-3); }
     .filter { width: 100%; }
     .filter button { flex: 1; padding: 0 .6em; }
@@ -528,32 +530,10 @@
             <button type="button" data-f="out" aria-pressed="false">Улица</button>
           </div>
         </div>
-        <ul class="works__grid" data-v-in data-v-stagger="80">
-          <li class="work work--wide" data-kind="in"><figure>
-            <img class="work__img" src="assets/work-medallion-wide.webp" alt="Мраморный медальон на полу в холле с колоннами" width="1100" height="619" loading="lazy">
-            <figcaption><b>Медальон на полу</b><br>Мрамор, художественная розетка</figcaption>
-          </figure></li>
-          <li class="work" data-kind="in"><figure>
-            <img class="work__img" src="assets/work-onyx-wall.webp" alt="Стена из букмеченного оникса в прихожей" width="760" height="760" loading="lazy">
-            <figcaption><b>Стена из оникса</b><br>Подсветка светильниками</figcaption>
-          </figure></li>
-          <li class="work" data-kind="out"><figure>
-            <img class="work__img" src="assets/work-balusters.webp" alt="Белые каменные балясины и перила на улице" width="760" height="760" loading="lazy">
-            <figcaption><b>Перила и балясины</b><br>Терраса, улица</figcaption>
-          </figure></li>
-          <li class="work" data-kind="in"><figure>
-            <img class="work__img" src="assets/work-floor.webp" alt="Пол из мрамора с раскладкой ромбами" width="760" height="760" loading="lazy">
-            <figcaption><b>Пол</b><br>Мрамор, раскладка «ромбы»</figcaption>
-          </figure></li>
-          <li class="work" data-kind="in"><figure>
-            <img class="work__img" src="assets/work-bar.webp" alt="Барная стойка из оникса с контровой подсветкой" width="760" height="760" loading="lazy">
-            <figcaption><b>Барная стойка</b><br>Оникс, контровая подсветка</figcaption>
-          </figure></li>
-          <li class="work work--wide" data-kind="in"><figure>
-            <img class="work__img" src="assets/work-marble-wide.webp" alt="Пол из чёрного мрамора с белыми прожилками и латунной полосой" width="1100" height="619" loading="lazy">
-            <figcaption><b>Пол</b><br>Чёрный мрамор с латунной вставкой</figcaption>
-          </figure></li>
-        </ul>
+        <div class="works-car" data-v-in>
+          <div class="works-car__track" id="worksTrack"><!-- карточки работ собирает скрипт --></div>
+        </div>
+        <p class="works-car__hint">Лента движется сама — наведите курсор или коснитесь, чтобы остановить и рассмотреть.</p>
       </div>
     </section>
 
@@ -751,15 +731,52 @@
     });
   })();
 
-  // Фильтр работ: «Все / Интерьер / Улица».
+  // Бегущая галерея работ: лента едет сама, пауза при наведении/касании.
+  // Фильтр «Все / Интерьер / Улица» пересобирает ленту отфильтрованными карточками.
   (function () {
+    var WORKS = [
+      { src: 'assets/work-medallion-wide.webp', kind: 'in', alt: 'Мраморный медальон на полу в холле с колоннами', t: 'Медальон на полу', s: 'Мрамор, художественная розетка' },
+      { src: 'assets/works-new/полы-комната-с-панорамными-окнами.webp', kind: 'in', alt: 'Пол с мозаичными поясами в комнате с панорамными окнами', t: 'Пол с мозаикой', s: 'Панорамные окна, акцентные пояса' },
+      { src: 'assets/work-onyx-wall.webp', kind: 'in', alt: 'Стена из букмеченного оникса в прихожей', t: 'Стена из оникса', s: 'Подсветка светильниками' },
+      { src: 'assets/works-new/зал-гранит-оникс-пол.webp', kind: 'in', alt: 'Пол из гранита и оникса в зале', t: 'Зал', s: 'Гранит и оникс' },
+      { src: 'assets/works-new/ванная-черный-глянец-раковина-ванна.webp', kind: 'in', alt: 'Ванная в чёрном глянце с каменной раковиной и ванной', t: 'Ванная', s: 'Чёрный глянец, каменная раковина' },
+      { src: 'assets/work-balusters.webp', kind: 'out', alt: 'Белые каменные балясины и перила на улице', t: 'Перила и балясины', s: 'Терраса, улица' },
+      { src: 'assets/works-new/пол-овальный-медальон.webp', kind: 'in', alt: 'Большой овальный медальон-розетка на полу', t: 'Овальный медальон', s: 'Художественная розетка на полу' },
+      { src: 'assets/work-floor.webp', kind: 'in', alt: 'Пол из мрамора с раскладкой ромбами', t: 'Пол', s: 'Мрамор, раскладка «ромбы»' },
+      { src: 'assets/works-new/пол-слэб-камень-вставка.webp', kind: 'in', alt: 'Тёмный каменный слэб как вставка в полу', t: 'Слэб в полу', s: 'Каменная вставка' },
+      { src: 'assets/works-new/зал-геометрическая-раскладка-пола.webp', kind: 'in', alt: 'Зал с геометрической раскладкой каменного пола', t: 'Зал', s: 'Геометрическая раскладка' },
+      { src: 'assets/works-new/коридор-стена-панели.webp', kind: 'in', alt: 'Коридор со стеновыми панелями из камня', t: 'Стеновые панели', s: 'Коридор' },
+      { src: 'assets/work-bar.webp', kind: 'in', alt: 'Барная стойка из оникса с контровой подсветкой', t: 'Барная стойка', s: 'Оникс, контровая подсветка' },
+      { src: 'assets/works-new/барная-стойка-оникс-подсветка.webp', kind: 'in', alt: 'Барная стойка из оникса с подсветкой', t: 'Барная стойка', s: 'Оникс, подсветка' },
+      { src: 'assets/works-new/ванная-пол-и-стены-вид-сверху.webp', kind: 'in', alt: 'Ванная: камень на полу и стенах, вид сверху', t: 'Ванная', s: 'Камень на полу и стенах' },
+      { src: 'assets/work-marble-wide.webp', kind: 'in', alt: 'Пол из чёрного мрамора с белыми прожилками и латунной полосой', t: 'Пол', s: 'Чёрный мрамор с латунной вставкой' },
+      { src: 'assets/works-new/ванная-мрамор-золотая-раскладка.webp', kind: 'in', alt: 'Ванная из мрамора с золотистой раскладкой', t: 'Ванная', s: 'Мрамор, золотистая раскладка' },
+      { src: 'assets/works-new/стена-угол-оникс.webp', kind: 'in', alt: 'Угол стены из букмеченного оникса', t: 'Угол из оникса', s: 'Букмеченный оникс' }
+    ];
+    var track = document.getElementById('worksTrack');
+    if (!track) return;
+    function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+    function card(w) {
+      return '<figure class="work" data-kind="' + w.kind + '">' +
+        '<img class="work__img" src="' + w.src + '" alt="' + esc(w.alt) + '" loading="lazy">' +
+        '<figcaption><b>' + esc(w.t) + '</b><br>' + esc(w.s) + '</figcaption></figure>';
+    }
+    function render(f) {
+      var list = WORKS.filter(function (w) { return f === 'all' || w.kind === f; });
+      // Контент дублируется: translateX(-50%) даёт бесшовный цикл.
+      track.innerHTML = list.map(card).join('') + list.map(card).join('');
+    }
+    render('all');
+    // Пауза на телефоне: касание держит ленту.
+    track.addEventListener('touchstart', function () { track.classList.add('is-paused'); }, { passive: true });
+    track.addEventListener('touchend', function () { setTimeout(function () { track.classList.remove('is-paused'); }, 3000); }, { passive: true });
+    // Фильтр пересобирает ленту.
     var btns = document.querySelectorAll('.filter button');
-    var works = document.querySelectorAll('.work[data-kind]');
     btns.forEach(function (b) {
       b.addEventListener('click', function () {
         var f = b.getAttribute('data-f');
         btns.forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
-        works.forEach(function (w) { w.hidden = f !== 'all' && w.getAttribute('data-kind') !== f; });
+        render(f);
       });
     });
   })();
