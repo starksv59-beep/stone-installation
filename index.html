@@ -215,6 +215,7 @@
     transition: background-color .18s var(--v-ease-out), color .18s var(--v-ease-out); }
   .filter button.is-on { background: var(--v-accent); color: var(--v-accent-ink); }
   @media (hover: hover) and (pointer: fine) { .filter button:not(.is-on):hover { color: var(--v-ink); } }
+  .works-car__title { font-family: var(--v-font-display); font-weight: 600; font-size: var(--v-t-lg); line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 var(--v-4); }
   .works-car { overflow: hidden; margin: 0 calc(-1 * var(--v-gutter)); padding: var(--v-2) 0; -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); }
   .works-car__track { display: flex; gap: var(--v-4); width: max-content; will-change: transform; animation: worksCar 90s linear infinite; }
   .works-car:hover .works-car__track, .works-car__track.is-paused { animation-play-state: paused; }
@@ -522,14 +523,10 @@
         <div class="works__head" data-v-in data-v-stagger="60">
           <div>
             <h2 class="v-display v-display--lg">Наши работы</h2>
-            <p class="v-body">Камень в квартирах, домах и на улице: ванные, подоконники, полы, ступени, перила, фасады.</p>
-          </div>
-          <div class="filter" role="group" aria-label="Показать работы">
-            <button type="button" class="is-on" data-f="all" aria-pressed="true">Все</button>
-            <button type="button" data-f="in" aria-pressed="false">Интерьер</button>
-            <button type="button" data-f="out" aria-pressed="false">Улица</button>
+            <p class="v-body">Камень в квартирах и домах: ванные, подоконники, полы, стены, барные стойки.</p>
           </div>
         </div>
+        <h3 class="works-car__title" data-v-in>Интерьер</h3>
         <div class="works-car" data-v-in>
           <div class="works-car__track" id="worksTrack"><!-- карточки работ собирает скрипт --></div>
         </div>
@@ -740,7 +737,6 @@
       { src: 'assets/work-onyx-wall.webp', kind: 'in', alt: 'Стена из букмеченного оникса в прихожей', t: 'Стена из оникса', s: 'Подсветка светильниками' },
       { src: 'assets/works-new/зал-гранит-оникс-пол.webp', kind: 'in', alt: 'Пол из гранита и оникса в зале', t: 'Зал', s: 'Гранит и оникс' },
       { src: 'assets/works-new/ванная-черный-глянец-раковина-ванна.webp', kind: 'in', alt: 'Ванная в чёрном глянце с каменной раковиной и ванной', t: 'Ванная', s: 'Чёрный глянец, каменная раковина' },
-      { src: 'assets/work-balusters.webp', kind: 'out', alt: 'Белые каменные балясины и перила на улице', t: 'Перила и балясины', s: 'Терраса, улица' },
       { src: 'assets/works-new/пол-овальный-медальон.webp', kind: 'in', alt: 'Большой овальный медальон-розетка на полу', t: 'Овальный медальон', s: 'Художественная розетка на полу' },
       { src: 'assets/work-floor.webp', kind: 'in', alt: 'Пол из мрамора с раскладкой ромбами', t: 'Пол', s: 'Мрамор, раскладка «ромбы»' },
       { src: 'assets/works-new/пол-слэб-камень-вставка.webp', kind: 'in', alt: 'Тёмный каменный слэб как вставка в полу', t: 'Слэб в полу', s: 'Каменная вставка' },
