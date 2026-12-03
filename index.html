@@ -219,6 +219,8 @@
   .works-car { overflow: hidden; margin: 0 calc(-1 * var(--v-gutter)); padding: var(--v-2) 0; -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); }
   .works-car__track { display: flex; gap: var(--v-4); width: max-content; will-change: transform; animation: worksCar 90s linear infinite; }
   .works-car:hover .works-car__track, .works-car__track.is-paused { animation-play-state: paused; }
+  .works-car--rev .works-car__track { animation-direction: reverse; }
+  .works-car__title--out { margin-top: var(--v-8); }
   @keyframes worksCar { to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) { .works-car__track { animation: none; flex-wrap: wrap; width: auto; } }
   .works-car__hint { margin-top: var(--v-4); font-size: var(--v-t-xs); color: var(--v-ink-soft); opacity: .75; text-align: center; }
@@ -523,7 +525,7 @@
         <div class="works__head" data-v-in data-v-stagger="60">
           <div>
             <h2 class="v-display v-display--lg">Наши работы</h2>
-            <p class="v-body">Камень в квартирах и домах: ванные, подоконники, полы, стены, барные стойки.</p>
+            <p class="v-body">Камень в квартирах, домах и на улице: ванные, полы, лестницы, фасады, входные группы.</p>
           </div>
         </div>
         <h3 class="works-car__title" data-v-in>Интерьер</h3>
@@ -531,6 +533,11 @@
           <div class="works-car__track" id="worksTrack"><!-- карточки работ собирает скрипт --></div>
         </div>
         <p class="works-car__hint">Лента движется сама — наведите курсор или коснитесь, чтобы остановить и рассмотреть.</p>
+        <h3 class="works-car__title works-car__title--out" data-v-in>Улица</h3>
+        <div class="works-car works-car--rev" data-v-in>
+          <div class="works-car__track" id="worksTrackOut"><!-- уличные работы собирает скрипт --></div>
+        </div>
+        <p class="works-car__hint">Фасады, входные группы, цоколи, лестницы, фонтаны — камень и монтаж под наш климат.</p>
       </div>
     </section>
 
@@ -728,53 +735,62 @@
     });
   })();
 
-  // Бегущая галерея работ: лента едет сама, пауза при наведении/касании.
-  // Фильтр «Все / Интерьер / Улица» пересобирает ленту отфильтрованными карточками.
+  // Бегущие галереи работ: «Интерьер» и «Улица». Лента едет сама,
+  // пауза при наведении курсором или касании; вторая лента едет в обратную сторону.
   (function () {
     var WORKS = [
-      { src: 'assets/work-medallion-wide.webp', kind: 'in', alt: 'Мраморный медальон на полу в холле с колоннами', t: 'Медальон на полу', s: 'Мрамор, художественная розетка' },
-      { src: 'assets/works-new/полы-комната-с-панорамными-окнами.webp', kind: 'in', alt: 'Пол с мозаичными поясами в комнате с панорамными окнами', t: 'Пол с мозаикой', s: 'Панорамные окна, акцентные пояса' },
-      { src: 'assets/work-onyx-wall.webp', kind: 'in', alt: 'Стена из букмеченного оникса в прихожей', t: 'Стена из оникса', s: 'Подсветка светильниками' },
-      { src: 'assets/works-new/зал-гранит-оникс-пол.webp', kind: 'in', alt: 'Пол из гранита и оникса в ванной комнате', t: 'Ванная комната', s: 'Гранит и оникс' },
-      { src: 'assets/works-new/ванная-черный-глянец-раковина-ванна.webp', kind: 'in', alt: 'Ванная в чёрном глянце с каменной раковиной и ванной', t: 'Ванная', s: 'Чёрный глянец, каменная раковина' },
-      { src: 'assets/works-new/пол-овальный-медальон.webp', kind: 'in', alt: 'Большой овальный медальон-розетка на полу', t: 'Круглый медальон', s: 'Художественная розетка на полу' },
-      { src: 'assets/work-floor.webp', kind: 'in', alt: 'Пол из мрамора с раскладкой ромбами', t: 'Пол', s: 'Мрамор, раскладка «ромбы»' },
-      { src: 'assets/works-new/пол-слэб-камень-вставка.webp', kind: 'in', alt: 'Тёмный каменный слэб как вставка в полу', t: 'Слэб в полу', s: 'Каменная вставка' },
-      { src: 'assets/works-new/зал-геометрическая-раскладка-пола.webp', kind: 'in', alt: 'Зал с геометрической раскладкой каменного пола', t: 'Зал', s: 'Геометрическая раскладка' },
-      { src: 'assets/works-new/коридор-стена-панели.webp', kind: 'in', alt: 'Коридор с мраморным полом', t: 'Коридор', s: 'Мраморный пол' },
-      { src: 'assets/work-bar.webp', kind: 'in', alt: 'Барная стойка из оникса с контровой подсветкой', t: 'Барная стойка', s: 'Оникс, контровая подсветка' },
-      { src: 'assets/works-new/барная-стойка-оникс-подсветка.webp', kind: 'in', alt: 'Барная стойка из оникса с подсветкой', t: 'Барная стойка', s: 'Оникс, подсветка' },
-      { src: 'assets/works-new/ванная-пол-и-стены-вид-сверху.webp', kind: 'in', alt: 'Ванная: камень на полу и стенах, вид сверху', t: 'Ванная', s: 'Камень на полу и стенах' },
-      { src: 'assets/work-marble-wide.webp', kind: 'in', alt: 'Пол из чёрного мрамора с белыми прожилками и латунной полосой', t: 'Пол', s: 'Чёрный мрамор с латунной вставкой' },
-      { src: 'assets/works-new/ванная-мрамор-золотая-раскладка.webp', kind: 'in', alt: 'Ванная из мрамора с золотистой раскладкой', t: 'Ванная', s: 'Мрамор, золотистая раскладка' },
-      { src: 'assets/works-new/стена-угол-оникс.webp', kind: 'in', alt: 'Угол стены из букмеченного оникса', t: 'Угол из оникса', s: 'Букмеченный оникс' }
+      { src: 'assets/work-medallion-wide.webp', alt: 'Мраморный медальон на полу в холле с колоннами', t: 'Медальон на полу', s: 'Мрамор, художественная розетка' },
+      { src: 'assets/works-new/полы-комната-с-панорамными-окнами.webp', alt: 'Пол с мозаичными поясами в комнате с панорамными окнами', t: 'Пол с мозаикой', s: 'Панорамные окна, акцентные пояса' },
+      { src: 'assets/work-onyx-wall.webp', alt: 'Стена из букмеченного оникса в прихожей', t: 'Стена из оникса', s: 'Подсветка светильниками' },
+      { src: 'assets/works-new/зал-гранит-оникс-пол.webp', alt: 'Пол из гранита и оникса в ванной комнате', t: 'Ванная комната', s: 'Гранит и оникс' },
+      { src: 'assets/works-new/ванная-черный-глянец-раковина-ванна.webp', alt: 'Ванная в чёрном глянце с каменной раковиной и ванной', t: 'Ванная', s: 'Чёрный глянец, каменная раковина' },
+      { src: 'assets/works-new/пол-овальный-медальон.webp', alt: 'Большой круглый медальон-розетка на полу', t: 'Круглый медальон', s: 'Художественная розетка на полу' },
+      { src: 'assets/work-floor.webp', alt: 'Пол из мрамора с раскладкой ромбами', t: 'Пол', s: 'Мрамор, раскладка «ромбы»' },
+      { src: 'assets/works-new/пол-слэб-камень-вставка.webp', alt: 'Тёмный каменный слэб как вставка в полу', t: 'Слэб в полу', s: 'Каменная вставка' },
+      { src: 'assets/works-new/зал-геометрическая-раскладка-пола.webp', alt: 'Зал с геометрической раскладкой каменного пола', t: 'Зал', s: 'Геометрическая раскладка' },
+      { src: 'assets/works-new/коридор-стена-панели.webp', alt: 'Коридор с мраморным полом', t: 'Коридор', s: 'Мраморный пол' },
+      { src: 'assets/work-bar.webp', alt: 'Барная стойка из оникса с контровой подсветкой', t: 'Барная стойка', s: 'Оникс, контровая подсветка' },
+      { src: 'assets/works-new/барная-стойка-оникс-подсветка.webp', alt: 'Барная стойка из оникса с подсветкой', t: 'Барная стойка', s: 'Оникс, подсветка' },
+      { src: 'assets/works-new/ванная-пол-и-стены-вид-сверху.webp', alt: 'Ванная: камень на полу и стенах', t: 'Ванная', s: 'Камень на полу и стенах' },
+      { src: 'assets/work-marble-wide.webp', alt: 'Пол из чёрного мрамора с белыми прожилками и латунной полосой', t: 'Пол', s: 'Чёрный мрамор с латунной вставкой' },
+      { src: 'assets/works-new/ванная-мрамор-золотая-раскладка.webp', alt: 'Ванная из мрамора с золотистой раскладкой', t: 'Ванная', s: 'Мрамор, золотистая раскладка' },
+      { src: 'assets/works-new/стена-угол-оникс.webp', alt: 'Угол стены из букмеченного оникса', t: 'Угол из оникса', s: 'Букмеченный оникс' }
     ];
-    var track = document.getElementById('worksTrack');
-    if (!track) return;
+    var WORKS_OUT = [
+      { src: 'assets/works-out/balustrada-most.webp', alt: 'Гранитная балюстрада мостового ограждения', t: 'Балюстрада', s: 'Мостовое ограждение, гранит' },
+      { src: 'assets/works-out/vhod-portal.webp', alt: 'Входная группа: портал с колоннами', t: 'Входная группа', s: 'Портал с колоннами' },
+      { src: 'assets/works-out/fasad-izvestnyak.webp', alt: 'Фасад здания с колоннами из известняка', t: 'Фасад', s: 'Известняк, колонны' },
+      { src: 'assets/works-out/vhod-perila.webp', alt: 'Ступени входной группы с перилами', t: 'Входная группа', s: 'Ступени с перилами' },
+      { src: 'assets/works-out/lestnitsa-granit.webp', alt: 'Гранитная лестница общественного здания', t: 'Лестница', s: 'Гранит, общественное здание' },
+      { src: 'assets/works-out/vhod-kolonny.webp', alt: 'Входная группа с колоннами из красного гранита', t: 'Входная группа', s: 'Колонны, красный гранит' },
+      { src: 'assets/works-out/stupeni-perila.webp', alt: 'Гранитные ступени с коваными перилами', t: 'Ступени', s: 'Гранит, кованые перила' },
+      { src: 'assets/works-out/terrasa-dikiy.webp', alt: 'Терраса коттеджа из дикого камня', t: 'Терраса', s: 'Дикий камень' },
+      { src: 'assets/works-out/fasad-rezny.webp', alt: 'Фасад с резными деталями из известняка', t: 'Фасад', s: 'Известняк, резные детали' },
+      { src: 'assets/works-out/krylco-ploshchadka.webp', alt: 'Крыльцо и площадка из гранита', t: 'Крыльцо', s: 'Площадка из гранита' },
+      { src: 'assets/works-out/krylco-shirokie.webp', alt: 'Крыльцо с широкими гранитными ступенями', t: 'Крыльцо', s: 'Гранит, широкие ступени' },
+      { src: 'assets/works-out/vhod-ofis.webp', alt: 'Лестница входной группы офисного центра', t: 'Входная группа', s: 'Лестница, офисный центр' },
+      { src: 'assets/works-out/rotonda.webp', alt: 'Мраморная ротонда с колоннами', t: 'Ротонда', s: 'Мрамор' },
+      { src: 'assets/works-out/stella.webp', alt: 'Гранитная стелла с художественной резьбой', t: 'Стелла', s: 'Гранит, художественная резьба' },
+      { src: 'assets/works-out/fasad-arki.webp', alt: 'Фасад с арками из гранита и мрамора', t: 'Фасад', s: 'Гранит и мрамор, арки' },
+      { src: 'assets/works-out/fontan.webp', alt: 'Гранитный фонтан', t: 'Фонтан', s: 'Гранит' }
+    ];
     function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
     function card(w) {
-      return '<figure class="work" data-kind="' + w.kind + '">' +
+      return '<figure class="work">' +
         '<img class="work__img" src="' + w.src + '" alt="' + esc(w.alt) + '" loading="lazy">' +
         '<figcaption><b>' + esc(w.t) + '</b><br>' + esc(w.s) + '</figcaption></figure>';
     }
-    function render(f) {
-      var list = WORKS.filter(function (w) { return f === 'all' || w.kind === f; });
+    function makeCar(id, list) {
+      var track = document.getElementById(id);
+      if (!track) return;
       // Контент дублируется: translateX(-50%) даёт бесшовный цикл.
       track.innerHTML = list.map(card).join('') + list.map(card).join('');
+      // Пауза на телефоне: касание держит ленту.
+      track.addEventListener('touchstart', function () { track.classList.add('is-paused'); }, { passive: true });
+      track.addEventListener('touchend', function () { setTimeout(function () { track.classList.remove('is-paused'); }, 3000); }, { passive: true });
     }
-    render('all');
-    // Пауза на телефоне: касание держит ленту.
-    track.addEventListener('touchstart', function () { track.classList.add('is-paused'); }, { passive: true });
-    track.addEventListener('touchend', function () { setTimeout(function () { track.classList.remove('is-paused'); }, 3000); }, { passive: true });
-    // Фильтр пересобирает ленту.
-    var btns = document.querySelectorAll('.filter button');
-    btns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var f = b.getAttribute('data-f');
-        btns.forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
-        render(f);
-      });
-    });
+    makeCar('worksTrack', WORKS);
+    makeCar('worksTrackOut', WORKS_OUT);
   })();
 </script>
 </body>
