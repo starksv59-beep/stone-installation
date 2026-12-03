@@ -538,6 +538,11 @@
           <div class="works-car__track" id="worksTrackOut"><!-- уличные работы собирает скрипт --></div>
         </div>
         <p class="works-car__hint">Фасады, входные группы, цоколи, лестницы, фонтаны — камень и монтаж под наш климат.</p>
+        <h3 class="works-car__title works-car__title--out" data-v-in>Благоустройство</h3>
+        <div class="works-car" data-v-in>
+          <div class="works-car__track" id="worksTrackBlago"><!-- работы по благоустройству собирает скрипт --></div>
+        </div>
+        <p class="works-car__hint">Дорожки, площадки, цветники, отмостки — укладка плитки и природного камня на улице.</p>
       </div>
     </section>
 
@@ -774,6 +779,21 @@
       { src: 'assets/works-out/fasad-arki.webp', alt: 'Фасад с арками из гранита и мрамора', t: 'Фасад', s: 'Гранит и мрамор, арки' },
       { src: 'assets/works-out/fontan.webp', alt: 'Гранитный фонтан', t: 'Фонтан', s: 'Гранит' }
     ];
+    var WORKS_BLAGO = [
+      { src: 'assets/works-blago/ploshchadka-romby.webp', alt: 'Площадка из плитки ромбами у входа', t: 'Площадка', s: 'Плитка, ромбы' },
+      { src: 'assets/works-blago/dorozhka-romby.webp', alt: 'Дорожка из плитки ромбами у дома', t: 'Дорожка', s: 'Плитка, ромбы' },
+      { src: 'assets/works-blago/ploshchadka-u-doma.webp', alt: 'Площадка и ступени у дома', t: 'Площадка у дома', s: 'Ступени и плитка' },
+      { src: 'assets/works-blago/tsvetnik.webp', alt: 'Круглый цветник с каменным бордюром', t: 'Цветник', s: 'Бордюр и плитка' },
+      { src: 'assets/works-blago/dorozhka-plastushka.webp', alt: 'Садовая дорожка из пластушки', t: 'Дорожка', s: 'Пластушка' },
+      { src: 'assets/works-blago/ploshchadka-plastushka.webp', alt: 'Площадка из пластушки у дома', t: 'Площадка', s: 'Пластушка' },
+      { src: 'assets/works-blago/dorozhka-park.webp', alt: 'Дорожка в парке из пластушки с бордюром', t: 'Дорожка в парке', s: 'Пластушка, бордюр' },
+      { src: 'assets/works-blago/otmostka-bordyur.webp', alt: 'Отмостка с бордюром вокруг дома', t: 'Отмостка', s: 'Бордюр' },
+      { src: 'assets/works-blago/podpornaya-stenka.webp', alt: 'Подпорная стенка, облицованная плиткой', t: 'Подпорная стенка', s: 'Облицовка плиткой' },
+      { src: 'assets/works-blago/ograzhdenie-kamen.webp', alt: 'Каменное ограждение со столбами', t: 'Ограждение', s: 'Каменная кладка' },
+      { src: 'assets/works-blago/ploshchadka-format.webp', alt: 'Площадка из крупноформатной плитки у здания', t: 'Площадка', s: 'Крупноформатная плитка' },
+      { src: 'assets/works-blago/ploshchadka-reznaya.webp', alt: 'Площадка с резным узором плитки', t: 'Площадка', s: 'Резная плитка' },
+      { src: 'assets/works-blago/dvor-shakhmaty.webp', alt: 'Двор с плиткой шахматной кладкой', t: 'Двор', s: 'Плитка, шахматная кладка' }
+    ];
     function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
     function card(w) {
       return '<figure class="work">' +
@@ -791,6 +811,7 @@
     }
     makeCar('worksTrack', WORKS);
     makeCar('worksTrackOut', WORKS_OUT);
+    makeCar('worksTrackBlago', WORKS_BLAGO);
   })();
 </script>
 </body>
