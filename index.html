@@ -224,7 +224,26 @@
   @keyframes worksCar { to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) { .works-car__track { animation: none; flex-wrap: wrap; width: auto; } }
   .works-car__hint { margin-top: var(--v-4); font-size: var(--v-t-xs); color: var(--v-ink-soft); opacity: .75; text-align: center; }
-  .work { position: relative; flex: 0 0 auto; width: clamp(15rem, 26vw, 22rem); aspect-ratio: 4 / 3; border-radius: var(--v-radius); overflow: hidden; background: var(--v-surface); box-shadow: var(--v-edge), var(--v-e1); }
+
+  /* ---- лайтбокс: увеличенный просмотр фото из лент ------------------------ */
+  /* цвета заданы явно: блок вне области действия переменных темы страницы */
+  .lb { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgb(10 12 14 / .93); backdrop-filter: blur(6px); cursor: zoom-out; }
+  .lb[hidden] { display: none; }
+  .lb__fig { max-width: min(1100px, 92vw); pointer-events: none; }
+  .lb__fig img { display: block; max-width: 92vw; max-height: 74vh; object-fit: contain; border-radius: 14px; box-shadow: 0 24px 80px rgb(0 0 0 / .5); margin-inline: auto; }
+  .lb__fig figcaption { margin-top: 14px; text-align: center; font-size: .95rem; letter-spacing: .08em; text-transform: uppercase; color: #a7adb5; line-height: 1.5; }
+  .lb__fig figcaption b { color: #f2f3f5; font-weight: 600; }
+  .lb__btn { position: absolute; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: rgb(255 255 255 / .12); color: #f2f3f5; font-size: 1.3rem; line-height: 1; cursor: pointer; transition: background-color .18s ease, color .18s ease; }
+  .lb__x { top: 16px; right: 16px; }
+  .lb__nav { top: 50%; transform: translateY(-50%); }
+  .lb__nav--prev { left: 16px; }
+  .lb__nav--next { right: 16px; }
+  @media (hover: hover) and (pointer: fine) { .lb__btn:hover { background: #c9a25e; color: #17150f; } }
+  @media (max-width: 760px) {
+    .lb__btn { width: 44px; height: 44px; }
+    .lb__fig img { max-height: 68vh; }
+  }
+  .work { position: relative; flex: 0 0 auto; width: clamp(15rem, 26vw, 22rem); aspect-ratio: 4 / 3; border-radius: var(--v-radius); overflow: hidden; background: var(--v-surface); box-shadow: var(--v-edge), var(--v-e1); cursor: zoom-in; }
   .work figure { position: absolute; inset: 0; }
   .v-page .work__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .work::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(to top, rgb(18 20 23 / .82), transparent); pointer-events: none; }
@@ -532,7 +551,7 @@
         <div class="works-car" data-v-in>
           <div class="works-car__track" id="worksTrack"><!-- карточки работ собирает скрипт --></div>
         </div>
-        <p class="works-car__hint">Лента движется сама — наведите курсор или коснитесь, чтобы остановить и рассмотреть.</p>
+        <p class="works-car__hint">Лента движется сама — наведите курсор, чтобы остановить; нажмите на фото, чтобы рассмотреть крупно.</p>
         <h3 class="works-car__title works-car__title--out" data-v-in>Улица</h3>
         <div class="works-car works-car--rev" data-v-in>
           <div class="works-car__track" id="worksTrackOut"><!-- уличные работы собирает скрипт --></div>
@@ -666,6 +685,15 @@
 </div>
 
 <script src="vibe.js"></script>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Фото работы крупно">
+  <button class="lb__btn lb__x" id="lbX" type="button" aria-label="Закрыть">✕</button>
+  <button class="lb__btn lb__nav lb__nav--prev" id="lbPrev" type="button" aria-label="Предыдущее фото">←</button>
+  <figure class="lb__fig">
+    <img id="lbImg" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="lb__btn lb__nav lb__nav--next" id="lbNext" type="button" aria-label="Следующее фото">→</button>
+</div>
 <script>
   (function () {
     // На телефоне текст hero не гаснет до конца сцены: реплики «встречают» и держатся.
@@ -804,6 +832,7 @@
       var track = document.getElementById(id);
       if (!track) return;
       // Контент дублируется: translateX(-50%) даёт бесшовный цикл.
+      track._works = list;
       track.innerHTML = list.map(card).join('') + list.map(card).join('');
       // Пауза на телефоне: касание держит ленту.
       track.addEventListener('touchstart', function () { track.classList.add('is-paused'); }, { passive: true });
@@ -812,6 +841,67 @@
     makeCar('worksTrack', WORKS);
     makeCar('worksTrackOut', WORKS_OUT);
     makeCar('worksTrackBlago', WORKS_BLAGO);
+
+    // Лайтбокс: клик по фото в ленте открывает увеличенный просмотр.
+    // Лента просматриваемого фото встаёт на паузу, остальные едут дальше.
+    var lb = document.getElementById('lb');
+    if (lb) {
+      var lbImg = document.getElementById('lbImg');
+      var lbCap = document.getElementById('lbCap');
+      var curTrack = null, cur = 0;
+      function paintLb() {
+        var w = curTrack._works[cur];
+        lbImg.src = w.src;
+        lbImg.alt = w.alt;
+        lbCap.innerHTML = '<b>' + esc(w.t) + '</b><br>' + esc(w.s);
+      }
+      function openLb(track, i) {
+        curTrack = track; cur = i;
+        track.classList.add('is-paused'); // пауза только у этой ленты
+        paintLb();
+        lb.hidden = false;
+        document.body.style.overflow = 'hidden';
+      }
+      function closeLb() {
+        lb.hidden = true;
+        document.body.style.overflow = '';
+        if (curTrack) { curTrack.classList.remove('is-paused'); curTrack = null; }
+      }
+      function navLb(d) {
+        var n = curTrack._works.length;
+        cur = (cur + d + n) % n;
+        paintLb();
+      }
+      // Клик по карточке в любой ленте: порядковый номер берём по позиции в ленте.
+      [ 'worksTrack', 'worksTrackOut', 'worksTrackBlago' ].forEach(function (id) {
+        var track = document.getElementById(id);
+        if (!track) return;
+        track.addEventListener('click', function (e) {
+          var fig = e.target.closest('figure.work');
+          if (!fig) return;
+          var figs = track.querySelectorAll('figure.work');
+          var idx = Array.prototype.indexOf.call(figs, fig) % track._works.length;
+          openLb(track, idx);
+        });
+      });
+      document.getElementById('lbX').addEventListener('click', closeLb);
+      document.getElementById('lbPrev').addEventListener('click', function (e) { e.stopPropagation(); navLb(-1); });
+      document.getElementById('lbNext').addEventListener('click', function (e) { e.stopPropagation(); navLb(1); });
+      lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function (e) {
+        if (lb.hidden) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft') navLb(-1);
+        if (e.key === 'ArrowRight') navLb(1);
+      });
+      // Свайп на телефоне: влево/вправо листает фото.
+      var tx = 0;
+      lb.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+      lb.addEventListener('touchend', function (e) {
+        var dx = e.changedTouches[0].clientX - tx;
+        if (Math.abs(dx) > 48) navLb(dx < 0 ? 1 : -1);
+      }, { passive: true });
+    }
   })();
 </script>
 </body>
