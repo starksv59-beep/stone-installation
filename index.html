@@ -266,6 +266,10 @@
   .zap__hint { min-height: 1.2em; color: #d0705f; font-size: .85rem; margin: -6px 0 10px; }
   .zap__go { width: 100%; min-height: 52px; margin-top: 4px; }
   .zap__note { text-align: center; color: var(--v-ink-soft); font-size: .82rem; margin: 12px 0 0; }
+  .zap__done { display: none; text-align: center; padding: 10px 0 4px; }
+  .zap__done h3 { font-family: var(--v-font-display); font-size: 1.4rem; font-weight: 600; margin: 0 0 10px; }
+  .zap__done p { color: var(--v-ink-soft); font-size: .95rem; line-height: 1.55; margin: 0 0 18px; }
+  .zap__done .v-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
   .work { position: relative; flex: 0 0 auto; width: clamp(15rem, 26vw, 22rem); aspect-ratio: 4 / 3; border-radius: var(--v-radius); overflow: hidden; background: var(--v-surface); box-shadow: var(--v-edge), var(--v-e1); cursor: zoom-in; }
   .work figure { position: absolute; inset: 0; }
   .v-page .work__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -743,6 +747,11 @@
     <p class="zap__hint" id="zapHint" aria-live="polite"></p>
     <button class="v-btn zap__go" type="submit">Отправить в WhatsApp</button>
     <p class="zap__note">Нажатие откроет чат с Савченко — текст заявки подставится сам.</p>
+    <div class="zap__done" id="zapDone">
+      <h3>Заявка готова!</h3>
+      <p>Мы открыли WhatsApp с набранным текстом — осталось нажать «Отправить».<br>Если WhatsApp не установлен, позвоните Савченко напрямую:</p>
+      <a class="v-btn" href="tel:+79296598858">Позвонить: +7 (929) 659-88-58</a>
+    </div>
   </form>
 </div>
 <script>
@@ -966,10 +975,13 @@
     var hint = document.getElementById('zapHint');
     var WA = '79296598858';
 
+    var done = document.getElementById('zapDone');
     function openZap() {
       zap.hidden = false;
       document.body.style.overflow = 'hidden';
       hint.textContent = '';
+      done.style.display = 'none';           // вернуть форму, если окно открыли повторно
+      form.querySelectorAll('.zap__field, .zap__hint, .zap__go, .zap__note, .zap__sub').forEach(function (el) { el.style.display = ''; });
       setTimeout(function () { what.focus(); }, 60);
     }
     function closeZap() {
@@ -1002,7 +1014,9 @@
         + 'Имя: ' + name.value.trim() + String.fromCharCode(10)
         + 'Телефон: ' + phone.value.trim();
       window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
-      closeZap();
+      // Не закрываем окно: показываем запасной путь, если WhatsApp не установлен.
+      form.querySelectorAll('.zap__field, .zap__hint, .zap__go, .zap__note, .zap__sub').forEach(function (el) { el.style.display = 'none'; });
+      done.style.display = 'block';
     });
   })();
 </script>
