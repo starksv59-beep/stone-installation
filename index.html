@@ -245,6 +245,27 @@
     .lb__btn { width: 44px; height: 44px; }
     .lb__fig img { max-height: 68vh; }
   }
+
+  /* ---- окно заявки: форма перед переходом в WhatsApp --------------------- */
+  .zap { --v-surface: #1a1d22; --v-ink: #ece7dd; --v-ink-soft: #aab0b5; --v-accent: #cdb48e; --v-accent-ink: #17130c; --v-radius: 10px; --v-font-display: "Piazzolla", "Georgia", serif; --v-font-text: "Manrope", "Segoe UI", system-ui, sans-serif; position: fixed; inset: 0; z-index: 95; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgb(10 12 14 / .93); backdrop-filter: blur(6px); }
+  .zap[hidden] { display: none; }
+  .zap__box { position: relative; width: min(460px, 100%); background: var(--v-surface); color: var(--v-ink); border: 1px solid rgb(255 255 255 / .08); border-radius: 16px; padding: 28px 26px 26px; box-shadow: 0 24px 80px rgb(0 0 0 / .5); }
+  .zap__box .v-btn { color: var(--v-accent-ink); }
+  .zap__field input::placeholder { color: var(--v-ink-soft); opacity: .85; }
+  .zap__x { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: transparent; color: var(--v-ink-soft); font-size: 1.15rem; line-height: 1; cursor: pointer; transition: background-color .18s ease, color .18s ease; }
+  @media (hover: hover) and (pointer: fine) { .zap__x:hover { background: rgb(255 255 255 / .1); color: var(--v-ink); } }
+  .zap__title { font-family: var(--v-font-display); font-size: 1.55rem; font-weight: 600; line-height: 1.15; margin: 0 40px 6px 0; }
+  .zap__sub { color: var(--v-ink-soft); font-size: .95rem; line-height: 1.5; margin: 0 0 18px; }
+  .zap__field { margin-bottom: 14px; }
+  .zap__field label { display: block; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--v-ink-soft); margin-bottom: 6px; }
+  .zap__field input, .zap__field select { width: 100%; min-height: 48px; padding: 10px 14px; border-radius: var(--v-radius); border: 1px solid rgb(255 255 255 / .14); background: rgb(255 255 255 / .05); color: var(--v-ink); font: inherit; font-size: 1rem; outline: none; transition: border-color .18s ease, box-shadow .18s ease; }
+  .zap__field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--v-ink-soft) 50%), linear-gradient(135deg, var(--v-ink-soft) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+  .zap__field select option { color: #17130c; background: #f4efe6; }
+  .zap__field input:focus, .zap__field select:focus { border-color: var(--v-accent); box-shadow: 0 0 0 3px rgb(205 180 142 / .25); }
+  .zap__field input.is-bad, .zap__field select.is-bad { border-color: #d0705f; }
+  .zap__hint { min-height: 1.2em; color: #d0705f; font-size: .85rem; margin: -6px 0 10px; }
+  .zap__go { width: 100%; min-height: 52px; margin-top: 4px; }
+  .zap__note { text-align: center; color: var(--v-ink-soft); font-size: .82rem; margin: 12px 0 0; }
   .work { position: relative; flex: 0 0 auto; width: clamp(15rem, 26vw, 22rem); aspect-ratio: 4 / 3; border-radius: var(--v-radius); overflow: hidden; background: var(--v-surface); box-shadow: var(--v-edge), var(--v-e1); cursor: zoom-in; }
   .work figure { position: absolute; inset: 0; }
   .v-page .work__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -365,7 +386,7 @@
     </nav>
     <div class="bar__right">
       <a class="bar__tel tap" href="tel:+79296598858">+7 (929) 659-88-58</a>
-      <a class="v-btn" href="#zakaz">Заказать услугу</a>
+      <a class="v-btn" href="#zakaz" data-zap>Заказать услугу</a>
       <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i></button>
     </div>
     <div class="menu" id="menu">
@@ -398,7 +419,7 @@
           <div class="hero__rest" data-v-cue="0 0.9 0" data-v-rise="0" data-hero-cue>
             <p class="v-lede">Столешницы, лестницы, ванные, фасады и входные группы. Ориентир цены – по фото, точная смета – после замера. В&nbsp;договоре она не&nbsp;меняется.</p>
             <div class="hero__cta">
-              <a class="v-btn" href="#zakaz">Заказать услугу</a>
+              <a class="v-btn" href="#zakaz" data-zap>Заказать услугу</a>
               <a class="v-btn v-btn--ghost" href="tel:+79296598858">Позвонить</a>
             </div>
           </div>
@@ -530,7 +551,7 @@
         </div>
 
         <div class="conf__cta">
-          <a class="v-btn" href="#zakaz" data-v-cue="0.6 0.99 0.06 0.03">Заказать услугу</a>
+          <a class="v-btn" href="#zakaz" data-v-cue="0.6 0.99 0.06 0.03" data-zap>Заказать услугу</a>
         </div>
       </div>
     </section>
@@ -659,7 +680,7 @@
             <h2 class="v-display v-display--lg" data-v-in data-v-in-self>Пришлите фото и размеры, назовём ориентир цены</h2>
             <p class="v-lede" data-v-in>Фото места, где будет камень, и замеры рулеткой. Ответим ориентиром за м², погонный метр или штуку. Точную смету дадим после замера, и после подписания договора она не меняется.</p>
             <div class="close__cta" data-v-in>
-              <a class="v-btn" href="https://wa.me/79296598858">Заказать услугу</a>
+              <a class="v-btn" href="https://wa.me/79296598858" data-zap>Заказать услугу</a>
               <a class="v-btn v-btn--ghost" href="tel:+79296598858">Позвонить</a>
             </div>
             <div class="close__meta" data-v-in>
@@ -690,6 +711,39 @@
     <figcaption id="lbCap"></figcaption>
   </figure>
   <button class="lb__btn lb__nav lb__nav--next" id="lbNext" type="button" aria-label="Следующее фото">→</button>
+</div>
+
+<div class="zap" id="zap" hidden role="dialog" aria-modal="true" aria-label="Заявка на услугу">
+  <form class="zap__box" id="zapForm" novalidate>
+    <button class="zap__x" id="zapX" type="button" aria-label="Закрыть">✕</button>
+    <h2 class="zap__title">Заказать услугу</h2>
+    <p class="zap__sub">Заполните коротко — и мы продолжим в WhatsApp. Смету считаем по фото, точную цену фиксируем в договоре.</p>
+    <div class="zap__field">
+      <label for="zapWhat">Что заказываете</label>
+      <select id="zapWhat" required>
+        <option value="" selected disabled>Выберите из списка</option>
+        <option>Столешница</option>
+        <option>Лестница</option>
+        <option>Ванная комната</option>
+        <option>Полы и стены</option>
+        <option>Подоконники</option>
+        <option>Фасад / входная группа</option>
+        <option>Благоустройство участка</option>
+        <option>Другое / пока смотрю</option>
+      </select>
+    </div>
+    <div class="zap__field">
+      <label for="zapName">Ваше имя</label>
+      <input id="zapName" type="text" autocomplete="name" placeholder="Как к вам обращаться" required>
+    </div>
+    <div class="zap__field">
+      <label for="zapPhone">Телефон</label>
+      <input id="zapPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required>
+    </div>
+    <p class="zap__hint" id="zapHint" aria-live="polite"></p>
+    <button class="v-btn zap__go" type="submit">Отправить в WhatsApp</button>
+    <p class="zap__note">Нажатие откроет чат с Савченко — текст заявки подставится сам.</p>
+  </form>
 </div>
 <script>
   (function () {
@@ -899,6 +953,57 @@
         if (Math.abs(dx) > 48) navLb(dx < 0 ? 1 : -1);
       }, { passive: true });
     }
+  })();
+
+  // Окно заявки: форма -> готовое сообщение в WhatsApp Савченко.
+  (function () {
+    var zap = document.getElementById('zap');
+    var form = document.getElementById('zapForm');
+    if (!zap || !form) return;
+    var what = document.getElementById('zapWhat');
+    var name = document.getElementById('zapName');
+    var phone = document.getElementById('zapPhone');
+    var hint = document.getElementById('zapHint');
+    var WA = '79296598858';
+
+    function openZap() {
+      zap.hidden = false;
+      document.body.style.overflow = 'hidden';
+      hint.textContent = '';
+      setTimeout(function () { what.focus(); }, 60);
+    }
+    function closeZap() {
+      zap.hidden = true;
+      document.body.style.overflow = '';
+    }
+    // Все кнопки с data-zap открывают форму вместо перехода по ссылке.
+    document.querySelectorAll('[data-zap]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) { e.preventDefault(); openZap(); });
+    });
+    document.getElementById('zapX').addEventListener('click', closeZap);
+    zap.addEventListener('click', function (e) { if (e.target === zap) closeZap(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !zap.hidden) closeZap(); });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = [];
+      [what, name, phone].forEach(function (f) { f.classList.remove('is-bad'); });
+      if (!what.value) bad.push(what);
+      if (!name.value.trim()) bad.push(name);
+      if (!phone.value.replace(/[^0-9]/g, '')) bad.push(phone);
+      if (bad.length) {
+        bad.forEach(function (f) { f.classList.add('is-bad'); });
+        hint.textContent = 'Заполните, пожалуйста, все три поля.';
+        bad[0].focus();
+        return;
+      }
+      var text = 'Здравствуйте! Заявка с сайта «Камень-СКК».' + String.fromCharCode(10)
+        + 'Заказ: ' + what.value + String.fromCharCode(10)
+        + 'Имя: ' + name.value.trim() + String.fromCharCode(10)
+        + 'Телефон: ' + phone.value.trim();
+      window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      closeZap();
+    });
   })();
 </script>
 </body>
