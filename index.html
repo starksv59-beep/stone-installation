@@ -131,10 +131,10 @@
   }
   @media (max-width: 1100px) and (min-width: 761px) { .hero__note { right: var(--v-gutter); bottom: 5.5rem; } }
   @media (max-width: 760px) {
-    /* фото лестницы сразу под шапкой, заголовок под фото */
-    .v-page .hero__img img { width: 100%; height: auto; left: 0; top: 0; bottom: auto; object-fit: unset; -webkit-mask-image: none; mask-image: none; }
+    /* фото ниже шапки: шапка → фото → заголовок */
+    .v-page .hero__img img { width: 100%; height: auto; left: 0; top: 4.5rem; bottom: auto; object-fit: unset; -webkit-mask-image: none; mask-image: none; }
     .hero__scrim { background: none; }
-    .hero__copy { top: calc(56.25vw + 3.25rem); right: var(--v-gutter); max-width: none; }
+    .hero__copy { top: calc(56.25vw + 5.75rem); right: var(--v-gutter); max-width: none; }
     .hero__copy .v-display { font-size: var(--v-t-2xl); }
     .hero__copy .v-lede { max-width: 32ch; font-size: var(--v-t-base); }
     .hero__note { display: none; }
