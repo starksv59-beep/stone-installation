@@ -1019,7 +1019,7 @@
     var WA = '79296598858';
     // Заявки дублируются в Telegram-бот «Заявки Камень-СКК» (@skk_zayavki_bot).
     // chats: id получателей (узнаются через getUpdates после /start у бота).
-    var TG = { token: '9118808815:AAGAuWxwY1BtyFi5EHq0blp52xueKu0Uc24', chats: [5170469922] };
+    var TG = { token: '9118808815:AAGAuWxwY1BtyFi5EHq0blp52xueKu0Uc24', chats: [1410976517, 5170469922] };
     function sendTg(text) {
       TG.chats.forEach(function (cid) {
         fetch('https://api.telegram.org/bot' + TG.token + '/sendMessage', {
