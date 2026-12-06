@@ -1017,6 +1017,18 @@
     var phone = document.getElementById('zapPhone');
     var hint = document.getElementById('zapHint');
     var WA = '79296598858';
+    // Заявки дублируются в Telegram-бот «Заявки Камень-СКК» (@skk_zayavki_bot).
+    // chats: id получателей (узнаются через getUpdates после /start у бота).
+    var TG = { token: '9118808815:AAGAuWxwY1BtyFi5EHq0blp52xueKu0Uc24', chats: [5170469922] };
+    function sendTg(text) {
+      TG.chats.forEach(function (cid) {
+        fetch('https://api.telegram.org/bot' + TG.token + '/sendMessage', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: cid, text: text })
+        }).catch(function () { /* офлайн или лимит — заявка останется в WhatsApp */ });
+      });
+    }
 
     var done = document.getElementById('zapDone');
     function openZap() {
@@ -1056,6 +1068,7 @@
         + 'Заказ: ' + what.value + String.fromCharCode(10)
         + 'Имя: ' + name.value.trim() + String.fromCharCode(10)
         + 'Телефон: ' + phone.value.trim();
+      sendTg(text);
       window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
       // Не закрываем окно: показываем запасной путь, если WhatsApp не установлен.
       form.querySelectorAll('.zap__field, .zap__hint, .zap__go, .zap__note, .zap__sub').forEach(function (el) { el.style.display = 'none'; });
