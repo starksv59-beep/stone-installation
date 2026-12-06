@@ -138,6 +138,8 @@
     .hero__copy .v-display { font-size: var(--v-t-2xl); }
     .hero__copy .v-lede { max-width: 32ch; font-size: var(--v-t-base); }
     .hero__note { display: none; }
+    /* hero на телефоне не «пришпиливается»: один экран и уходит при скролле, без чёрной пустоты */
+    .v-page section[data-v-act="pan"][aria-label="Изделия из натурального камня"] [data-v-stage] { position: relative; height: 100svh; overflow: hidden; }
   }
 
   /* ---- два направления: интерьер и улица, услуги строками ------------------ */
@@ -416,7 +418,7 @@
   <main id="top">
 
     <!-- 1 · УЗНАВАНИЕ: hero – мраморная лестница с подсветкой (реальный объект) -->
-    <section data-v-act="pin" data-v-span="2.2" data-v-drift="#121417" aria-label="Изделия из натурального камня">
+    <section data-v-act="pan" data-v-span="2.2" data-v-drift="#121417" aria-label="Изделия из натурального камня">
       <div data-v-stage>
         <div class="hero__img">
           <img src="assets/hero-stair.webp" alt="Мраморная лестница с подсветкой ступеней в частном доме" width="1600" height="889" fetchpriority="high">
