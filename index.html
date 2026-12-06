@@ -132,7 +132,7 @@
   @media (max-width: 1100px) and (min-width: 761px) { .hero__note { right: var(--v-gutter); bottom: 5.5rem; } }
   @media (max-width: 760px) {
     /* столешница видна в нижней части экрана, текст сверху на тёмном */
-    .v-page .hero__img img { width: 220%; height: auto; left: -60%; top: auto; bottom: 6vh; object-fit: unset;
+    .v-page .hero__img img { width: 100%; height: auto; left: 0; top: auto; bottom: 6vh; object-fit: unset;
       -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%); mask-image: linear-gradient(to bottom, transparent 0%, #000 30%); }
     .hero__scrim { background: linear-gradient(to bottom, rgb(18 20 23 / .7) 0%, transparent 55%); }
     .hero__copy { top: clamp(5.25rem, 11vh, 6.5rem); right: var(--v-gutter); max-width: none; }
@@ -150,7 +150,8 @@
   .dir--out { margin-top: 0; }
   .dir figure { position: relative; border-radius: var(--v-radius); overflow: hidden; aspect-ratio: 4 / 5; box-shadow: var(--v-e2), var(--v-edge); margin-bottom: var(--v-6); }
   .dir figure img { width: 100%; height: 100%; object-fit: cover; }
-  .dir figcaption { position: absolute; left: var(--v-4); top: var(--v-4); font-size: var(--v-t-xs); letter-spacing: var(--v-track-wide); text-transform: uppercase; color: var(--v-ink); text-shadow: 0 1px 8px rgb(0 0 0 / .6); }
+  .dir figure::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 42%; background: linear-gradient(to bottom, rgb(18 20 23 / .72), transparent); pointer-events: none; }
+  .dir figcaption { position: absolute; z-index: 2; left: var(--v-4); right: var(--v-4); top: var(--v-4); font-size: var(--v-t-xs); letter-spacing: var(--v-track-wide); text-transform: uppercase; color: #f2f3f5; line-height: 1.4; text-shadow: 0 1px 8px rgb(0 0 0 / .9); }
   .dir h3 { font-family: var(--v-font-display); font-weight: 600; font-size: var(--v-t-xl); line-height: 1.1; letter-spacing: -0.01em; margin-bottom: var(--v-2); }
   .dir__lead { color: var(--v-ink-soft); font-size: var(--v-t-sm); max-width: 44ch; margin-bottom: var(--v-4); }
   .dir ul li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--v-4); padding: var(--v-3) 0; border-top: 1px solid var(--v-hair); }
@@ -232,11 +233,15 @@
   .lb { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgb(10 12 14 / .93); backdrop-filter: blur(6px); cursor: zoom-out; }
   .lb[hidden] { display: none; }
   .lb__fig { max-width: min(1100px, 92vw); pointer-events: none; }
-  .lb__fig img { display: block; max-width: 92vw; max-height: 74vh; object-fit: contain; border-radius: 14px; box-shadow: 0 24px 80px rgb(0 0 0 / .5); margin-inline: auto; }
+  .lb__stage { overflow: hidden; border-radius: 14px; box-shadow: 0 24px 80px rgb(0 0 0 / .5); touch-action: none; cursor: grab; pointer-events: auto; }
+  .lb__stage.is-grab { cursor: grabbing; }
+  .lb__stage img { display: block; max-width: 92vw; max-height: 74vh; object-fit: contain; margin-inline: auto; transform-origin: 50% 50%; will-change: transform; transition: transform .3s var(--v-ease-out); }
   .lb__fig figcaption { margin-top: 14px; text-align: center; font-size: .95rem; letter-spacing: .08em; text-transform: uppercase; color: #a7adb5; line-height: 1.5; }
   .lb__fig figcaption b { color: #f2f3f5; font-weight: 600; }
   .lb__btn { position: absolute; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: rgb(255 255 255 / .12); color: #f2f3f5; font-size: 1.3rem; line-height: 1; cursor: pointer; transition: background-color .18s ease, color .18s ease; }
-  .lb__x { top: 16px; right: 16px; }
+  .lb__x { top: 16px; right: 16px; background: rgb(201 162 94 / .95); color: #17150f; }
+  .lb__zoom { top: 16px; right: 80px; }
+  .lb__zoom.is-on { background: #c9a25e; color: #17150f; }
   .lb__nav { top: 50%; transform: translateY(-50%); }
   .lb__nav--prev { left: 16px; }
   .lb__nav--next { right: 16px; }
@@ -274,8 +279,8 @@
   .work figure { position: absolute; inset: 0; }
   .v-page .work__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .work::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(to top, rgb(18 20 23 / .82), transparent); pointer-events: none; }
-  .work figcaption { position: absolute; z-index: 2; left: var(--v-4); right: var(--v-4); bottom: var(--v-4); font-size: var(--v-t-xs); letter-spacing: var(--v-track-wide); text-transform: uppercase; color: var(--v-ink-soft); line-height: 1.4; }
-  .work figcaption b { color: var(--v-ink); font-weight: 600; }
+  .work figcaption { position: absolute; z-index: 2; left: var(--v-4); right: var(--v-4); bottom: var(--v-4); font-size: var(--v-t-xs); letter-spacing: var(--v-track-wide); text-transform: uppercase; color: #e8eaee; line-height: 1.4; text-shadow: 0 1px 8px rgb(0 0 0 / .9), 0 0 22px rgb(0 0 0 / .55); }
+  .work figcaption b { color: #eccf9a; font-weight: 600; }
   @media (max-width: 760px) {
     .work { width: clamp(13rem, 68vw, 17rem); }
     .work figcaption { left: var(--v-3); right: var(--v-3); bottom: var(--v-3); }
@@ -294,7 +299,8 @@
   .mat__figs figure img { width: 100%; height: 100%; object-fit: cover; }
   .mat__figs figure:nth-child(2) { margin-top: var(--v-9); }
   .mat__figs figure:nth-child(3) { margin-top: calc(-1 * var(--v-8)); }
-  .mat__figs figcaption { position: absolute; left: var(--v-4); right: var(--v-4); top: var(--v-4); font-size: var(--v-t-xs); letter-spacing: var(--v-track-wide); text-transform: uppercase; color: var(--v-ink-soft); }
+  .mat__figs figure::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 42%; background: linear-gradient(to bottom, rgb(18 20 23 / .72), transparent); pointer-events: none; }
+  .mat__figs figcaption { position: absolute; z-index: 2; left: var(--v-4); right: var(--v-4); top: var(--v-4); font-size: var(--v-t-xs); letter-spacing: var(--v-track-wide); text-transform: uppercase; color: #f2f3f5; line-height: 1.4; text-shadow: 0 1px 8px rgb(0 0 0 / .9); }
   @media (max-width: 760px) {
     .mat { grid-template-columns: 1fr; gap: var(--v-7); }
     .mat__figs { gap: var(--v-4); }
@@ -711,10 +717,11 @@
   <button class="lb__btn lb__x" id="lbX" type="button" aria-label="Закрыть">✕</button>
   <button class="lb__btn lb__nav lb__nav--prev" id="lbPrev" type="button" aria-label="Предыдущее фото">←</button>
   <figure class="lb__fig">
-    <img id="lbImg" alt="">
+    <div class="lb__stage" id="lbStage"><img id="lbImg" alt=""></div>
     <figcaption id="lbCap"></figcaption>
   </figure>
   <button class="lb__btn lb__nav lb__nav--next" id="lbNext" type="button" aria-label="Следующее фото">→</button>
+  <button class="lb__btn lb__zoom" id="lbZoom" type="button" aria-label="Увеличить фото">⤢</button>
 </div>
 
 <div class="zap" id="zap" hidden role="dialog" aria-modal="true" aria-label="Заявка на услугу">
@@ -908,12 +915,26 @@
     if (lb) {
       var lbImg = document.getElementById('lbImg');
       var lbCap = document.getElementById('lbCap');
+      var stage = document.getElementById('lbStage');
+      var zoomBtn = document.getElementById('lbZoom');
       var curTrack = null, cur = 0;
+      // Зум: фото увеличивается, его можно водить по экрану рукой/мышью.
+      var zoomed = false, ZOOM = 2.2, px = 0, py = 0;
+      function paintTf() { lbImg.style.transform = 'translate(' + px + 'px,' + py + 'px) scale(' + (zoomed ? ZOOM : 1) + ')'; }
+      function setZoom(z) {
+        zoomed = z;
+        if (!z) { px = 0; py = 0; }
+        zoomBtn.textContent = z ? '⤡' : '⤢';
+        zoomBtn.setAttribute('aria-label', z ? 'Уменьшить фото' : 'Увеличить фото');
+        zoomBtn.classList.toggle('is-on', z);
+        paintTf();
+      }
       function paintLb() {
         var w = curTrack._works[cur];
         lbImg.src = w.src;
         lbImg.alt = w.alt;
         lbCap.innerHTML = '<b>' + esc(w.t) + '</b><br>' + esc(w.s);
+        setZoom(false);
       }
       function openLb(track, i) {
         curTrack = track; cur = i;
@@ -954,13 +975,34 @@
         if (e.key === 'ArrowLeft') navLb(-1);
         if (e.key === 'ArrowRight') navLb(1);
       });
-      // Свайп на телефоне: влево/вправо листает фото.
-      var tx = 0;
-      lb.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
-      lb.addEventListener('touchend', function (e) {
-        var dx = e.changedTouches[0].clientX - tx;
-        if (Math.abs(dx) > 48) navLb(dx < 0 ? 1 : -1);
-      }, { passive: true });
+      // Тяга по фото: в зуме двигает фото, без зума свайп листает.
+      var drag = null, lastTap = 0;
+      zoomBtn.addEventListener('click', function (e) { e.stopPropagation(); setZoom(!zoomed); });
+      stage.addEventListener('click', function () {
+        var now = Date.now(); // двойной тап по фото — тоже зум
+        if (now - lastTap < 320) { setZoom(!zoomed); lastTap = 0; } else lastTap = now;
+      });
+      stage.addEventListener('pointerdown', function (e) {
+        drag = { x: e.clientX, y: e.clientY, dx: 0, moved: false };
+        try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+        stage.classList.add('is-grab');
+      });
+      stage.addEventListener('pointermove', function (e) {
+        if (!drag) return;
+        var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (Math.abs(dx) + Math.abs(dy) > 6) drag.moved = true;
+        drag.x = e.clientX; drag.y = e.clientY;
+        if (zoomed) { px += dx; py += dy; paintTf(); }
+        else drag.dx += dx;
+      });
+      stage.addEventListener('pointerup', function () {
+        if (!drag) return;
+        stage.classList.remove('is-grab');
+        if (!zoomed && Math.abs(drag.dx) > 48) navLb(drag.dx < 0 ? 1 : -1);
+        if (drag.moved) lastTap = 0; // после тяги двойной тап не срабатывает
+        drag = null;
+      });
+      stage.addEventListener('pointercancel', function () { drag = null; stage.classList.remove('is-grab'); });
     }
   })();
 
