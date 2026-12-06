@@ -57,7 +57,7 @@
   /* ---- шапка ------------------------------------------------------------- */
   .bar { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between;
     padding: var(--v-3) var(--v-gutter); gap: var(--v-4);
-    background: linear-gradient(to bottom, rgb(18 20 23 / .88), rgb(18 20 23 / 0));
+    background: linear-gradient(to bottom, rgb(18 20 23 / .92) 0%, rgb(18 20 23 / .5) 62%, rgb(18 20 23 / 0) 100%);
     transition: background-color .24s var(--v-ease-out), box-shadow .24s var(--v-ease-out); }
   .bar.is-scrolled { background: rgb(18 20 23); box-shadow: 0 1px 0 rgb(236 231 221 / .10), 0 8px 24px rgb(4 5 7 / .35); }
   .bar__mark { font-family: var(--v-font-display); font-weight: 600; font-size: var(--v-t-base); letter-spacing: 0; text-decoration: none; display: inline-flex; align-items: center; gap: .5em; min-height: 44px; }
@@ -131,11 +131,10 @@
   }
   @media (max-width: 1100px) and (min-width: 761px) { .hero__note { right: var(--v-gutter); bottom: 5.5rem; } }
   @media (max-width: 760px) {
-    /* столешница видна в нижней части экрана, текст сверху на тёмном */
-    .v-page .hero__img img { width: 100%; height: auto; left: 0; top: auto; bottom: 6vh; object-fit: unset;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%); mask-image: linear-gradient(to bottom, transparent 0%, #000 30%); }
-    .hero__scrim { background: linear-gradient(to bottom, rgb(18 20 23 / .7) 0%, transparent 55%); }
-    .hero__copy { top: clamp(5.25rem, 11vh, 6.5rem); right: var(--v-gutter); max-width: none; }
+    /* фото лестницы вверху экрана, текст под ним на тёмном */
+    .v-page .hero__img img { width: 100%; height: auto; left: 0; top: 0; bottom: auto; object-fit: unset; -webkit-mask-image: none; mask-image: none; }
+    .hero__scrim { background: none; }
+    .hero__copy { top: calc(56.25vw + 3.25rem); right: var(--v-gutter); max-width: none; }
     .hero__copy .v-display { font-size: var(--v-t-2xl); }
     .hero__copy .v-lede { max-width: 32ch; font-size: var(--v-t-base); }
     .hero__note { display: none; }
