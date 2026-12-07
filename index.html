@@ -763,12 +763,12 @@
       <input id="zapPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required>
     </div>
     <p class="zap__hint" id="zapHint" aria-live="polite"></p>
-    <button class="v-btn zap__go" type="submit">Отправить в WhatsApp</button>
-    <p class="zap__note">Нажатие откроет чат с Савченко — текст заявки подставится сам.</p>
+    <button class="v-btn zap__go" type="submit">Отправить</button>
+    <p class="zap__note">Нажатие отправит заявку — Савченко свяжется с вами в течение 2 часов.</p>
     <div class="zap__done" id="zapDone">
-      <h3>Заявка готова!</h3>
-      <p>Мы открыли WhatsApp с набранным текстом — осталось нажать «Отправить».<br>Если WhatsApp не установлен, позвоните Савченко напрямую:</p>
-      <a class="v-btn" href="tel:+79296598858">Позвонить: +7 (929) 659-88-58</a>
+      <h3>Спасибо. Заявка отправлена.</h3>
+      <p>С Вами свяжутся в течение 2 часов.</p>
+      <button class="v-btn" id="zapDoneClose" type="button">Закрыть</button>
     </div>
   </form>
 </div>
@@ -1017,7 +1017,7 @@
     }
   })();
 
-  // Окно заявки: форма -> готовое сообщение в WhatsApp Савченко.
+  // Окно заявки: форма -> Telegram-бот «Заявки Камень-СКК», показ благодарности.
   (function () {
     var zap = document.getElementById('zap');
     var form = document.getElementById('zapForm');
@@ -1026,18 +1026,17 @@
     var name = document.getElementById('zapName');
     var phone = document.getElementById('zapPhone');
     var hint = document.getElementById('zapHint');
-    var WA = '79296598858';
-    // Заявки дублируются в Telegram-бот «Заявки Камень-СКК» (@skk_zayavki_bot).
+    // Заявки идут в Telegram-бот «Заявки Камень-СКК» (@skk_zayavki_bot).
     // chats: id получателей (узнаются через getUpdates после /start у бота).
     var TG = { token: '9118808815:AAGAuWxwY1BtyFi5EHq0blp52xueKu0Uc24', chats: [1410976517, 5170469922] };
     function sendTg(text) {
-      TG.chats.forEach(function (cid) {
-        fetch('https://api.telegram.org/bot' + TG.token + '/sendMessage', {
+      return Promise.all(TG.chats.map(function (cid) {
+        return fetch('https://api.telegram.org/bot' + TG.token + '/sendMessage', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ chat_id: cid, text: text })
-        }).catch(function () { /* офлайн или лимит — заявка останется в WhatsApp */ });
-      });
+        }).then(function (r) { if (!r.ok) throw new Error('tg'); });
+      }));
     }
 
     var done = document.getElementById('zapDone');
@@ -1046,6 +1045,7 @@
       document.body.style.overflow = 'hidden';
       hint.textContent = '';
       done.style.display = 'none';           // вернуть форму, если окно открыли повторно
+      done.querySelector('p').textContent = 'С Вами свяжутся в течение 2 часов.'; // сброс запасного текста об ошибке
       form.querySelectorAll('.zap__field, .zap__hint, .zap__go, .zap__note, .zap__sub').forEach(function (el) { el.style.display = ''; });
       setTimeout(function () { what.focus(); }, 60);
     }
@@ -1078,12 +1078,14 @@
         + 'Заказ: ' + what.value + String.fromCharCode(10)
         + 'Имя: ' + name.value.trim() + String.fromCharCode(10)
         + 'Телефон: ' + phone.value.trim();
-      sendTg(text);
-      window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
-      // Не закрываем окно: показываем запасной путь, если WhatsApp не установлен.
+      sendTg(text).catch(function () {
+        // Нет сети или сбой Telegram — даём телефон напрямую.
+        done.querySelector('p').innerHTML = 'Кажется, заявка не дошла. Позвоните Савченко напрямую: <a href="tel:+79296598858" style="color:inherit;font-weight:700">+7 (929) 659-88-58</a>';
+      });
       form.querySelectorAll('.zap__field, .zap__hint, .zap__go, .zap__note, .zap__sub').forEach(function (el) { el.style.display = 'none'; });
       done.style.display = 'block';
     });
+    document.getElementById('zapDoneClose').addEventListener('click', closeZap);
   })();
 </script>
 </body>
