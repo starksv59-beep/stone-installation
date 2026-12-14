@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://starksv59-beep.github.io/stone-installation/sitemap.xml
+Sitemap: https://kamen-skk.ru/sitemap.xml
