@@ -25,8 +25,8 @@
   "@type": "HomeAndConstructionBusiness",
   "name": "Камень - СКК",
   "description": "Монтаж изделий из натурального камня по всей России: столешницы, лестницы, ванные, фасады, входные группы. Ориентир цены — по фото, точная смета — после замера.",
-  "url": "https://kamen-skk.ru/",
-  "image": "https://kamen-skk.ru/assets/og-image.jpg",
+  "url": "https://starksv59-beep.github.io/stone-installation/",
+  "image": "https://starksv59-beep.github.io/stone-installation/assets/og-image.jpg",
   "telephone": "+79296598858",
   "areaServed": "Россия",
   "openingHours": "Mo-Su 09:00-21:00",
@@ -35,7 +35,7 @@
 </script>
 <meta property="og:title" content="Камень - СКК · монтаж изделий из натурального камня">
 <meta property="og:description" content="Камень внутри дома и снаружи по всей России: столешницы, лестницы, ванные, фасады, входные группы, перила. Ориентир цены по фото, точная смета после замера.">
-<meta property="og:image" content="https://kamen-skk.ru/assets/og-image.jpg">
+<meta property="og:image" content="https://starksv59-beep.github.io/stone-installation/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -1055,12 +1055,12 @@
     var name = document.getElementById('zapName');
     var phone = document.getElementById('zapPhone');
     var hint = document.getElementById('zapHint');
-    // Заявки идут в Telegram-бот «Заявки Камень-СКК» (@skk_zayavki_bot).
-    // chats: id получателей (узнаются через getUpdates после /start у бота).
-    var TG = { token: '9118808815:AAGAuWxwY1BtyFi5EHq0blp52xueKu0Uc24', chats: [1410976517, 5170469922] };
+    // Заявки идут через прокси Cloudflare Worker (токен бота хранится в секрете воркера).
+    // chats: id получателей.
+    var TG = { url: 'https://vsh-gotika.starksv59.workers.dev/', chats: [1410976517, 5170469922] };
     function sendTg(text) {
       return Promise.all(TG.chats.map(function (cid) {
-        return fetch('https://api.telegram.org/bot' + TG.token + '/sendMessage', {
+        return fetch(TG.url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ chat_id: cid, text: text })
